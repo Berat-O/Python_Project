@@ -12,10 +12,9 @@ Looking for a way to dive in? Here are some "Good First Issue" tasks that you ca
    
    
 
-2. **Stock Analysis Python Script**
+2. **Stock Analysis Python Script** (https://github.com/hasnainahmad87/Python_Project)
    
    
-
 
    
 
