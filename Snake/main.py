@@ -35,14 +35,17 @@ lose_sound = pygame.mixer.Sound("Assets/lose.wav")
 powerup_sound = pygame.mixer.Sound("Assets/powerup.wav")
 pygame.mixer.music.load("Assets/bg_music.mp3")
 pygame.mixer.music.set_volume(0.3)
+muted = False
 
 
 bg_color = (1, 5, 36)
 
 
 def game():
+    global muted 
     clock = pygame.time.Clock()
     run = True
+    
 
     hover_value = 0.0
     pygame.mixer.music.play(-1)
@@ -56,6 +59,16 @@ def game():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 quit()
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_m:
+                muted = not muted
+                if muted:
+                    pygame.mixer.music.set_volume(0)
+                else:
+                    pygame.mixer.music.set_volume(0.3)
+                    
+                
+                
+                
 
         hover_value += 0.1
         window.fill((bg_color))
