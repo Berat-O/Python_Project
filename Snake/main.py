@@ -45,7 +45,8 @@ bg_color = (1, 5, 36)
 
 
 def game(): 
-    mute_button = pygame.Rect(10, 10, 80, 30)
+    mute_button = pygame.Rect(WIDTH - 90, HEIGHT - 40, 80, 30)
+    mute_text = Text(window, str("Mute"), 20, red, 255)
     clock = pygame.time.Clock()
     run = True
     hover_value = 0.0
@@ -54,6 +55,7 @@ def game():
     score = len(snake.snake_positions)
     score_text = Text(window, str(score), 75, (255, 0, 0), 128)
     lose_text_under = Text(window, "Your score is " + str(score), 75, white, 255)
+    
     while run:
         clock.tick(FPS)
         for event in pygame.event.get():
@@ -69,6 +71,11 @@ def game():
         hover_value += 0.1
         window.fill((bg_color))
         pygame.draw.rect(window, white, mute_button)
+        if muted:
+            mute_text.update_text("Unmute")
+        else:
+            mute_text.update_text("Mute")
+        mute_text.draw((mute_button.x + 10, mute_button.y + 5))
 
         score_text.update_text(str(score))
         lose_text_under.update_text("Your score is " + str(score))
