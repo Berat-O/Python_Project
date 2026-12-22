@@ -2,6 +2,7 @@ import pygame
 import math
 import json
 
+
 from Classes.snake import Snake
 from Classes.apple import Apple
 from Classes.text import Text
@@ -38,15 +39,15 @@ pygame.mixer.music.set_volume(0.3)
 muted = False
 
 
+
+
 bg_color = (1, 5, 36)
 
 
-def game():
-    global muted 
+def game(): 
+    mute_button = pygame.Rect(10, 10, 80, 30)
     clock = pygame.time.Clock()
     run = True
-    
-
     hover_value = 0.0
     pygame.mixer.music.play(-1)
 
@@ -60,18 +61,14 @@ def game():
                 pygame.quit()
                 quit()
             if event.type == pygame.KEYDOWN and event.key == pygame.K_m:
-                muted = not muted
-                if muted:
-                    pygame.mixer.music.set_volume(0)
-                else:
-                    pygame.mixer.music.set_volume(0.3)
+                toggle_mute()
+            if event.type == pygame.MOUSEBUTTONDOWN and  mute_button.collidepoint(event.pos):
+                toggle_mute()
                     
-                
-                
-                
 
         hover_value += 0.1
         window.fill((bg_color))
+        pygame.draw.rect(window, white, mute_button)
 
         score_text.update_text(str(score))
         lose_text_under.update_text("Your score is " + str(score))
@@ -127,7 +124,6 @@ def game():
         if len(snake.snake_positions) == rows * cols:
             run = False
             window.fill((bg_color))
-
             win_text.draw(
                 (
                     WIDTH // 2 - win_text.text_surface.get_width() // 2,
@@ -137,6 +133,14 @@ def game():
 
         pygame.display.flip()
         score_text.text_surface.fill((0, 0, 0, 0))
+
+def toggle_mute():
+    global muted
+    muted = not muted
+    if muted:
+        pygame.mixer.music.set_volume(0)
+    else:
+        pygame.mixer.music.set_volume(0.3)
 
 
 def main(window=window):
