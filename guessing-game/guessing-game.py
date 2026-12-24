@@ -16,6 +16,9 @@ while attempts > 0:
     try:
         # Ask the user for their guess
         guess = int(input("Enter your guess: "))
+        if guess < 1 or guess > 100:
+            print("Please enter a number between 1 and 100.\n")
+            continue
 
         # Check if the guess is correct
         if guess == secret_number:
